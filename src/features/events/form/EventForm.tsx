@@ -9,6 +9,8 @@ import TextInput from '../../../app/shared/components/TextInput'
 import { eventFormSchema, type EventFormSchema } from '../../../lib/schemas/EventFormSchema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import TextArea from '../../../app/shared/components/TextArea'
+import SelectInput from '../../../app/shared/components/SelectInput'
+import { categoryOptions } from './categoryOptions';
 
 export default function EventForm() {
   const navigate = useNavigate()
@@ -88,10 +90,11 @@ export default function EventForm() {
           name='title'
           label='Title'
         />
-        <TextInput
+        <SelectInput
           control={control}
           name='category'
           label='Category'
+          options={categoryOptions}
         />
         <TextArea
           control={control}
