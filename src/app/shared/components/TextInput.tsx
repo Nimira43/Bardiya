@@ -4,10 +4,12 @@ import { useController, type FieldValues, type UseControllerProps } from 'react-
 type Props <T extends FieldValues>= { 
   type?: string
   label: string
+  min?: Date
 } & UseControllerProps<T>
 
 export default function TextInput<T extends FieldValues>(props: Props<T>) {
   const { field, fieldState} = useController({...props})
+  const minDate = props.min?.toISOString().slice(0, 16)
 
   return (
     <div className='flex flex-col gap-1 w-full text-left'>
@@ -23,6 +25,7 @@ export default function TextInput<T extends FieldValues>(props: Props<T>) {
               'input-success': !fieldState.error && fieldState.isDirty
             })
           }
+          min={minDate}
           placeholder={props.label}
         />
       </label>
